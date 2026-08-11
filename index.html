@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>IGLÚ — Sales, Attendance & Branch Management</title>
+<link rel="icon" href="assets/iglu.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ===================== AUTH SCREEN ===================== -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card glass">
+    <img src="assets/iglulogo.png" alt="IGLÚ" class="auth-logo" onerror="this.style.display='none'">
+    <div class="auth-title">IGLÚ</div>
+    <div class="auth-sub">Sales · Attendance · Branch Management</div>
+
+    <div class="role-toggle">
+      <button type="button" id="roleAdminBtn" class="active">Admin</button>
+      <button type="button" id="roleEmployeeBtn">Employee</button>
+    </div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="loginUsername" autocomplete="username" placeholder="Enter username">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter password">
+      </div>
+      <div class="auth-msg" id="loginMsg"></div>
+      <button type="submit" class="btn btn-primary" id="loginBtn">
+        <i class="fa-solid fa-right-to-bracket"></i> <span>Login</span>
+      </button>
+    </form>
+
+    <div style="margin-top:18px;">
+      <button type="button" class="btn-icon" id="authThemeToggle" title="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== APP SHELL ===================== -->
+<div class="app-shell hidden" id="appShell">
+
+  <div class="sidebar-scrim hidden" id="sidebarScrim"></div>
+
+  <aside class="sidebar glass" id="sidebar">
+    <div class="sidebar-brand">
+      <img src="assets/iglulogo.png" alt="IGLÚ" onerror="this.style.display='none'">
+      <span>IGLÚ</span>
+    </div>
+
+    <nav id="navContainer"></nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-icon" id="themeToggle" style="width:100%;">
+        <i class="fa-solid fa-moon"></i> <span style="margin-left:8px;font-size:13px;font-weight:700;">Theme</span>
+      </button>
+      <button class="nav-item" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="hamburger" id="hamburgerBtn"><i class="fa-solid fa-bars"></i></button>
+      <div class="sidebar-brand">
+        <img src="assets/iglulogo.png" alt="IGLÚ" style="width:26px;height:26px;" onerror="this.style.display='none'">
+        <span style="font-size:15px;">IGLÚ</span>
+      </div>
+      <div style="width:24px;"></div>
+    </div>
+
+    <div class="topbar">
+      <div>
+        <div class="page-title" id="pageTitle">Dashboard</div>
+        <div class="page-sub" id="pageSub"></div>
+      </div>
+      <div class="topbar-right">
+        <div class="sync-indicator glass" id="syncIndicator">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Live</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="pageContent"></div>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
